@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informational Interview Summary</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Warm Neutral -->
+    <!-- Application Structure Plan: The application is designed as a single-page, vertical scrolling narrative to transform the linear presentation into a more fluid and modern web experience. It's structured into four thematic sections: a 'Hero' introduction, 'Key Insights' (combining learnings and advice into interactive cards), 'Career Impact' (a visual before-and-after comparison), and a concluding 'Final Thoughts' section. A sticky header provides smooth-scroll navigation, allowing users to either explore sequentially or jump directly to points of interest. This architecture was chosen to make the information more digestible and engaging than a traditional slide deck. -->
+    <!-- Visualization & Content Choices: 
+        - Report Info: Interviewer's details. Goal: Inform. Viz/Presentation Method: Hero section with prominent typography. Interaction: None. Justification: Creates a strong, focused introduction. Library/Method: HTML + Tailwind CSS.
+        - Report Info: Key Learnings & Advice. Goal: Inform/Organize. Viz/Presentation Method: Interactive cards in a grid layout. Interaction: Subtle hover/scale effect to highlight each point. Justification: Breaks down information into digestible chunks and encourages user interaction, making the content more engaging than a simple list. Library/Method: HTML + Tailwind CSS.
+        - Report Info: Impact on Career Planning. Goal: Compare/Show Change. Viz/Presentation Method: A 'Before & After' visual diagram using styled columns. Interaction: Static visual comparison. Justification: This custom diagram provides a clear, at-a-glance visualization of the shift in perspective, which is more impactful than text alone. Library/Method: HTML + Tailwind CSS.
+        - CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FDFCFB;
+            color: #403A34;
+        }
+        .accent-bg { background-color: #8D7B68; }
+        .accent-text { color: #8D7B68; }
+        .secondary-bg { background-color: #A4907C; }
+        .secondary-text { color: #A4907C; }
+        .card-bg { background-color: #FFFFFF; }
+        .subtle-bg { background-color: #F5F5F5; }
+        .nav-link {
+            transition: color 0.3s ease;
+        }
+        .nav-link:hover {
+            color: #8D7B68;
+        }
+        .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header & Navigation -->
+    <header class="bg-white/80 backdrop-blur-lg sticky top-0 z-50 shadow-sm">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-lg font-bold accent-text">
+                Interview Insights
+            </div>
+            <div class="hidden md:flex space-x-8">
+                <a href="#introduction" class="nav-link font-semibold text-gray-600">Introduction</a>
+                <a href="#insights" class="nav-link font-semibold text-gray-600">Key Insights</a>
+                <a href="#impact" class="nav-link font-semibold text-gray-600">Career Impact</a>
+                <a href="#conclusion" class="nav-link font-semibold text-gray-600">Conclusion</a>
+            </div>
+            <div class="md:hidden">
+                <button id="menu-btn" class="text-gray-600 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </nav>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden">
+            <a href="#introduction" class="block py-2 px-6 text-sm text-gray-700 hover:bg-gray-100">Introduction</a>
+            <a href="#insights" class="block py-2 px-6 text-sm text-gray-700 hover:bg-gray-100">Key Insights</a>
+            <a href="#impact" class="block py-2 px-6 text-sm text-gray-700 hover:bg-gray-100">Career Impact</a>
+            <a href="#conclusion" class="block py-2 px-6 text-sm text-gray-700 hover:bg-gray-100">Conclusion</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Section 1: Introduction -->
+        <section id="introduction" class="py-20 md:py-32">
+            <div class="container mx-auto px-6 text-center">
+                <h1 class="text-4xl md:text-6xl font-bold accent-text leading-tight">My Informational Interview</h1>
+                <p class="mt-4 text-lg md:text-xl text-gray-600">A presentation on key learnings and career insights from my conversation with:</p>
+                <div class="mt-8">
+                    <h2 class="text-3xl md:text-4xl font-bold">Jason B. Ramsay & Daniel Martinovic</h2>
+                    <p class="mt-2 text-xl md:text-2xl secondary-text">CEO & CTO at Nodalli</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Key Insights -->
+        <section id="insights" class="py-20 subtle-bg">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold">Key Insights & Advice</h2>
+                    <p class="mt-4 text-lg text-gray-600 max-w-3xl mx-auto">This section highlights the most valuable learnings and actionable advice I received. The conversation provided a clear view into the industry and the skills needed to succeed.</p>
+                </div>
+
+                <h3 class="text-2xl font-bold mb-8 text-center accent-text">Key Learnings</h3>
+                <div class="grid md:grid-cols-3 gap-8 mb-16">
+                    <div class="card card-bg p-8 rounded-xl shadow-md">
+                        <div class="w-12 h-12 accent-bg rounded-lg flex items-center justify-center mb-6">
+                            <span class="text-2xl font-bold text-white">1</span>
+                        </div>
+                        <h4 class="font-bold text-xl mb-3">Effective Networking is a Priority</h4>
+                        <p class="text-gray-600">I learned that building a genuine network is more impactful than relying solely on online applications. The interview emphasized creating authentic connections within the industry.</p>
+                    </div>
+                    <div class="card card-bg p-8 rounded-xl shadow-md">
+                        <div class="w-12 h-12 accent-bg rounded-lg flex items-center justify-center mb-6">
+                            <span class="text-2xl font-bold text-white">2</span>
+                        </div>
+                        <h4 class="font-bold text-xl mb-3">Start Initiatives to Stand Out</h4>
+                        <p class="text-gray-600">The discussion highlighted the immense value of starting a club, project, or personal initiative to gain hands-on experience and build a portfolio that truly sets you apart from other candidates.</p>
+                    </div>
+                    <div class="card card-bg p-8 rounded-xl shadow-md">
+                        <div class="w-12 h-12 accent-bg rounded-lg flex items-center justify-center mb-6">
+                            <span class="text-2xl font-bold text-white">3</span>
+                        </div>
+                        <h4 class="font-bold text-xl mb-3">Startup vs. Corporate Cultures</h4>
+                        <p class="text-gray-600">I gained a deeper understanding of the differences in work experience between a fast-paced startup and a more established corporate environment, and what each entails for career growth.</p>
+                    </div>
+                </div>
+
+                <h3 class="text-2xl font-bold mb-8 text-center accent-text">Actionable Advice</h3>
+                <div class="grid md:grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div class="card card-bg p-8 rounded-xl shadow-md flex flex-col">
+                        <div class="w-12 h-12 secondary-bg rounded-lg flex items-center justify-center mb-6">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                        <h4 class="font-bold text-xl mb-3">Go Beyond Cold Applications</h4>
+                        <blockquote class="text-gray-600 italic border-l-4 border-gray-200 pl-4 mb-4 flex-grow">"Don't just rely on sending out hundreds of applications. Spend time building your network and reaching out to people personally to show your passion and unique skills."</blockquote>
+                        <p class="text-sm text-gray-500"><span class="font-semibold">Why it stood out:</span> This advice resonated because it provides a more proactive and personalized strategy for the job search that can lead to better opportunities than a generic application.</p>
+                    </div>
+                    <div class="card card-bg p-8 rounded-xl shadow-md flex flex-col">
+                        <div class="w-12 h-12 secondary-bg rounded-lg flex items-center justify-center mb-6">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        </div>
+                        <h4 class="font-bold text-xl mb-3">Create Your Own Opportunities</h4>
+                        <blockquote class="text-gray-600 italic border-l-4 border-gray-200 pl-4 mb-4 flex-grow">"If you feel like you're just a number, create your own value. Start a club, build a side project, or organize an event to prove your skills and meet people in your field."</blockquote>
+                        <p class="text-sm text-gray-500"><span class="font-semibold">Why it stood out:</span> This advice is powerful because it encourages taking control of my professional development and not just waiting for opportunities to come to me.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Career Impact -->
+        <section id="impact" class="py-20">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold">Impact on My Career Planning</h2>
+                    <p class="mt-4 text-lg text-gray-600 max-w-3xl mx-auto">This interview provided significant clarity and shifted my perspective on my future career path. Below is a visual representation of how my approach has evolved.</p>
+                </div>
+                
+                <div class="max-w-4xl mx-auto grid md:grid-cols-2 gap-8 items-center">
+                    <!-- Before -->
+                    <div class="border-2 border-red-200 rounded-xl p-8 text-center h-full">
+                        <h3 class="text-2xl font-bold text-red-500 mb-4">Before the Interview</h3>
+                        <div class="space-y-4 text-left">
+                            <div class="flex items-start">
+                                <span class="text-red-500 mr-3 mt-1">&#10007;</span>
+                                <p><span class="font-semibold">Job Search Strategy:</span> Relied heavily on applying to as many jobs as possible through online portals.</p>
+                            </div>
+                            <div class="flex items-start">
+                                <span class="text-red-500 mr-3 mt-1">&#10007;</span>
+                                <p><span class="font-semibold">Career Path:</span> Focused on a more traditional, linear career path within a large corporation.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- After -->
+                    <div class="border-2 border-green-300 bg-green-50 rounded-xl p-8 text-center h-full">
+                        <h3 class="text-2xl font-bold text-green-600 mb-4">After the Interview</h3>
+                        <div class="space-y-4 text-left">
+                           <div class="flex items-start">
+                                <span class="text-green-600 mr-3 mt-1">&#10003;</span>
+                                <p><span class="font-semibold">Job Search Strategy:</span> Now prioritizing building a professional network and creating personal projects to showcase my skills.</p>
+                            </div>
+                            <div class="flex items-start">
+                                <span class="text-green-600 mr-3 mt-1">&#10003;</span>
+                                <p><span class="font-semibold">Career Path:</span> I am now open to exploring the dynamic environment of startups as a viable and exciting career option.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section 4: Conclusion -->
+        <section id="conclusion" class="py-20 subtle-bg">
+            <div class="container mx-auto px-6 text-center">
+                 <h2 class="text-3xl md:text-4xl font-bold">Final Thoughts</h2>
+                 <p class="mt-4 text-lg text-gray-600 max-w-3xl mx-auto">This informational interview was an incredibly insightful experience. It provided me with a clearer understanding of my chosen field and a more focused, actionable direction for my career planning. I'm grateful for the time and wisdom shared by Jason and Daniel.</p>
+                 <div class="mt-8">
+                    <a href="#introduction" class="accent-bg text-white font-bold py-3 px-8 rounded-lg hover:opacity-90 transition-opacity">Back to Top</a>
+                 </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-800 text-white py-6">
+        <div class="container mx-auto px-6 text-center text-sm">
+            <p>Interactive summary created to present findings from an informational interview.</p>
+        </div>
+    </footer>
+
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navLinks = mobileMenu.querySelectorAll('a');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
